@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f7f8f6">
+    <meta name="description" content="Practical, approachable lessons in computer science and AI.">
+    <title>Concept Lab — Learn by understanding</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top">
+        <div class="nav"><a class="brand" href="#home"><span class="logo">C<span>.</span></span>
+                concept<span>lab</span><small>LEARN BY UNDERSTANDING</small></a>
+            <nav aria-label="Main navigation"><a href="#home" class="navlink active">Home</a><a href="#library"
+                    class="navlink">Explore</a><a href="#roadmaps" class="navlink">Learning paths</a></nav><button
+                id="savedBtn" class="outline">☆ <span>Saved</span> <b id="savedCount">0</b></button>
+        </div>
+    </header>
+    <main id="home">
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="intro">
+                    <div class="eyebrow"><span></span> THE COMPUTER SCIENCE NOTEBOOK</div>
+                    <h1>Complex ideas.<br> <em>Clear thinking.</em></h1>
+                    <p>Explore computer science, AI, and development — one concept at a time. Built for curious minds
+                        who want to understand, not just memorize.</p>
+                    <div class="hero-action"><a class="primary" href="#library">Start learning</a><a class="pathlink"
+                            href="#roadmaps">View learning paths</a></div>
+                </div>
+                <div class="hero-graphic" aria-label="Illustration of connected data and code">
+                    <div class="graphic-top"><span><i></i><i></i><i></i></span><span>concept_lab.py</span><span>⌘</span>
+                    </div>
+                    <div class="graph-body">
+                        <div class="code"><span class="muted"># Think. Build. Learn.</span><br><span
+                                class="pink">def</span> <span class="lime">learn</span>(concept):<br>&nbsp;&nbsp;
+                            understanding = []<br>&nbsp;&nbsp; <span class="pink">for</span> idea <span
+                                class="pink">in</span> concept:<br>&nbsp;&nbsp;&nbsp;&nbsp;
+                            understanding.append(idea)<br>&nbsp;&nbsp; <span class="pink">return</span> understanding
+                        </div>
+                        <div class="network">
+                            <div class="node n1"></div>
+                            <div class="node n2"></div>
+                            <div class="node n3"></div>
+                            <div class="node n4"></div>
+                            <div class="node n5"></div>
+                            <div class="node n6"></div>
+                            <div class="edge e1"></div>
+                            <div class="edge e2"></div>
+                            <div class="edge e3"></div>
+                            <div class="edge e4"></div>
+                            <div class="edge e5"></div>
+                            <div class="edge e6"></div>
+                            <div class="edge e7"></div>
+                            <div class="edge e8"></div>
+                        </div>
+                    </div>
+                    <div class="graphic-bottom"><span><i></i> Ready to learn</span><span>Python · AI · CS</span></div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="library">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow dark">THE LIBRARY</div>
+                    <h2>Find your next concept.</h2>
+                    <p>Practical explanations with examples you can actually use.</p>
+                </div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search"
+                        placeholder="Search articles..." aria-label="Search articles"><kbd>/</kbd></label>
+            </div>
+            <div class="filters" id="filters" aria-label="Filter by topic"></div>
+            <div class="results-row"><span id="resultCount"></span><button id="resetSaved" hidden>Show all
+                    articles</button></div>
+            <div class="article-grid" id="cards"></div>
+            <div id="empty" hidden class="empty">No articles found. Try a different search or topic.</div>
+        </section>
+        <section class="path-section" id="roadmaps">
+            <div class="section">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow dark">STRUCTURED LEARNING</div>
+                        <h2>Follow a learning path.</h2>
+                        <p>Build a solid foundation and make connections along the way.</p>
+                    </div>
+                </div>
+                <div class="path-grid" id="paths"></div>
+            </div>
+        </section>
+        <section class="footer-note">
+            <div>
+                <h2>Learn something new today.</h2>
+                <p>One concept at a time is all it takes.</p>
+            </div><a href="#library" class="primary">Explore the library</a>
+        </section>
+    </main>
+    <footer><a class="brand" href="#home"><span class="logo">C<span>.</span></span>
+            concept<span>lab</span></a><span>Made for the endlessly curious.</span><a href="#home">Back to top</a>
+    </footer>
+    <dialog id="reader">
+        <div class="reader-shell">
+            <div class="reader-top"><button id="closeReader" class="outline">✕ Close</button><button id="readerSave"
+                    class="outline"></button></div>
+            <article id="article"></article>
+            <div class="reader-bottom"><button id="completeBtn" class="primary"></button><button id="nextBtn"
+                    class="outline">Next article</button></div>
+        </div>
+    </dialog>
+    <script src="app.js"></script>
+</body>
+
+</html>
