@@ -10,9 +10,6 @@ Open index.html in your browser, or serve the folder with Python:
 
 Then open http://localhost:8000.
 
-## Deploy
-
-Upload the folder contents to any static web host (Netlify, GitHub Pages, Vercel, Cloudflare Pages). No dependency installation or build command is required. The publish directory is the root folder containing index.html.
 
 ## Customize
 
