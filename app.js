@@ -53,8 +53,75 @@ function render() {
         return '<div class="path-card"><div class="path-icon">' + p.icon.replace(/</g, '&lt;') + '</div><h3>' + p.title + '</h3><p>' + p.desc + '</p><div class="progress" role="progressbar" aria-label="' + p.title + ' core curriculum progress" aria-valuenow="' + n + '" aria-valuemin="0" aria-valuemax="' + p.ids.length + '"><div style="width:' + n / p.ids.length * 100 + '%"></div></div><small>' + n + ' of ' + p.ids.length + ' core lessons completed</small><button class="outline" data-path="' + i + '">' + (n === p.ids.length ? 'Review path' : n ? 'Continue path' : 'Start path') + '</button>' + modules + related + '</div>';
     }).join('')
 }
+const relatedArticleIds = {
+    'neural-networks': ['linear-algebra-ml', 'calculus-gradients', 'mathematical-optimization'],
+    'binary-search': ['sliding-window'],
+    closures: ['rest'],
+    cnn: ['neural-networks', 'linear-algebra-ml', 'lstm'],
+    'sliding-window': ['binary-search'],
+    rest: ['closures', 'normalization'],
+    lstm: ['neural-networks', 'calculus-gradients', 'mathematical-optimization'],
+    processes: ['rest'],
+    normalization: ['rest'],
+    'linear-algebra-ml': ['neural-networks', 'calculus-gradients', 'linear-regression'],
+    'probability-statistics': ['logistic-regression', 'model-evaluation', 'bias-variance'],
+    'calculus-gradients': ['mathematical-optimization', 'neural-networks', 'linear-algebra-ml'],
+    'mathematical-optimization': ['calculus-gradients', 'regularization', 'neural-networks'],
+    'learning-paradigms': ['data-preprocessing', 'model-evaluation', 'logistic-regression'],
+    'data-preprocessing': ['model-evaluation', 'linear-regression', 'probability-statistics'],
+    'linear-regression': ['linear-algebra-ml', 'probability-statistics', 'regularization'],
+    'logistic-regression': ['linear-regression', 'probability-statistics', 'model-evaluation'],
+    'bias-variance': ['regularization', 'model-evaluation', 'linear-regression'],
+    'model-evaluation': ['probability-statistics', 'bias-variance', 'data-preprocessing'],
+    regularization: ['mathematical-optimization', 'linear-regression', 'bias-variance']
+};
+function improveArticleStructure(root, id) {
+    root.querySelectorAll('h2').forEach(heading => {
+        if (!/prerequisites?/i.test(heading.textContent)) return;
+        const paragraph = heading.nextElementSibling;
+        if (!paragraph || paragraph.tagName !== 'P') return;
+        const items = paragraph.innerHTML.split(/(?<=\.)\s+(?=[A-Z0-9(])|(?<=;)\s+(?=[A-Z0-9(])/).map(item => item.trim()).filter(Boolean);
+        if (!items.length) return;
+        const list = document.createElement('ul');
+        list.className = 'article-prerequisites';
+        items.forEach(item => {
+            const entry = document.createElement('li');
+            entry.innerHTML = item;
+            list.append(entry);
+        });
+        paragraph.replaceWith(list);
+    });
+    root.querySelectorAll('h2').forEach(heading => {
+        if (!/applications?|limitations?|misconceptions?|key takeaways/i.test(heading.textContent)) return;
+        let sibling = heading.nextElementSibling;
+        while (sibling && !/^H[1-6]$/.test(sibling.tagName)) {
+            const next = sibling.nextElementSibling;
+            if (sibling.tagName === 'P' && !sibling.classList.contains('nn-live-result')) {
+                const items = sibling.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z0-9(])|(?<=;)\s+(?=[A-Z0-9(])/).map(item => item.trim()).filter(Boolean);
+                if (items.length > 1) {
+                    const list = document.createElement('ul');
+                    list.className = 'article-summary-list';
+                    items.forEach(item => {
+                        const entry = document.createElement('li');
+                        entry.innerHTML = item;
+                        list.append(entry);
+                    });
+                    sibling.replaceWith(list);
+                }
+            }
+            sibling = next;
+        }
+    });
+    const related = (relatedArticleIds[id] || []).map(relatedId => articles.find(item => item.id === relatedId)).filter(Boolean);
+    if (!related.length) return;
+    const section = document.createElement('section');
+    section.className = 'article-related';
+    section.setAttribute('aria-labelledby', 'related-concepts-title');
+    section.innerHTML = '<h2 id="related-concepts-title">Related concepts</h2><ul>' + related.map(item => '<li><button class="related-concept-link" type="button" data-related-open="' + item.id + '">' + item.title + '</button></li>').join('') + '</ul>';
+    root.append(section);
+}
 let activePath = null;
-function openArticle(id, path = null) { current = articles.find(a => a.id === id); if (!current) return; activePath = path; $('article').innerHTML = '<div class="reading-meta">' + current.topic + ' · ' + current.time + ' min read · ' + current.level + '</div><h1 id="reader-title">' + current.title + '</h1><p>' + current.desc + '</p>' + current.body; if (current.id === 'neural-networks') window.conceptLabNeuralNetwork.mount($('article')); else if (window.conceptLabLearningArticles.bodies[current.id]) window.conceptLabLearningArticles.mount(current.id, $('article')); else window.conceptLabMlCurriculum.mount(current.id, $('article')); syncReader(); if (!$('reader').open) $('reader').showModal(); $('reader').scrollTop = 0 }
+function openArticle(id, path = null) { current = articles.find(a => a.id === id); if (!current) return; activePath = path; $('article').innerHTML = '<div class="reading-meta">' + current.topic + ' · ' + current.time + ' min read · ' + current.level + '</div><h1 id="reader-title">' + current.title + '</h1><p>' + current.desc + '</p>' + current.body; improveArticleStructure($('article'), current.id); if (current.id === 'neural-networks') window.conceptLabNeuralNetwork.mount($('article')); else if (window.conceptLabLearningArticles.bodies[current.id]) window.conceptLabLearningArticles.mount(current.id, $('article')); else window.conceptLabMlCurriculum.mount(current.id, $('article')); window.conceptLabMath.render($('article')); syncReader(); if (!$('reader').open) $('reader').showModal(); $('reader').scrollTop = 0 }
 function syncReader() { if (!current) return; $('readerSave').textContent = saved.has(current.id) ? '★ Saved' : '☆ Save article'; $('readerSave').setAttribute('aria-pressed', String(saved.has(current.id))); $('completeBtn').textContent = completed.has(current.id) ? '✓ Completed — undo' : 'Mark as complete'; let seq = activePath === null ? articles.map(a => a.id) : paths[activePath].ids; $('nextBtn').disabled = seq.indexOf(current.id) >= seq.length - 1 }
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.topic) { topic = b.dataset.topic; showAllArticles = false; render() } if (b.dataset.save) toggleSaved(b.dataset.save); if (b.dataset.open) openArticle(b.dataset.open, b.dataset.sequence === undefined ? null : Number(b.dataset.sequence)); if (b.dataset.showArticles !== undefined) { showAllArticles = !showAllArticles; render() } if (b.dataset.path !== undefined) { let i = Number(b.dataset.path), p = paths[i]; openArticle(p.ids.find(id => !completed.has(id)) || p.ids[0], i) } })
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.topic) { topic = b.dataset.topic; showAllArticles = false; render() } if (b.dataset.save) toggleSaved(b.dataset.save); if (b.dataset.open) openArticle(b.dataset.open, b.dataset.sequence === undefined ? null : Number(b.dataset.sequence)); if (b.dataset.relatedOpen) { const relatedId = b.dataset.relatedOpen; const relatedPath = activePath !== null && paths[activePath].ids.includes(relatedId) ? activePath : null; openArticle(relatedId, relatedPath) } if (b.dataset.showArticles !== undefined) { showAllArticles = !showAllArticles; render() } if (b.dataset.path !== undefined) { let i = Number(b.dataset.path), p = paths[i]; openArticle(p.ids.find(id => !completed.has(id)) || p.ids[0], i) } })
 $('search').addEventListener('input', render); $('savedBtn').onclick = () => { savedOnly = !savedOnly; topic = 'All topics'; $('search').value = ''; render(); location.hash = 'library' }; $('resetSaved').onclick = () => { savedOnly = false; render() }; $('closeReader').onclick = () => $('reader').close(); $('readerSave').onclick = () => toggleSaved(current.id); $('completeBtn').onclick = () => { completed.has(current.id) ? completed.delete(current.id) : completed.add(current.id); persist(); render(); syncReader() }; $('nextBtn').onclick = () => { const seq = activePath === null ? articles.map(a => a.id) : paths[activePath].ids; let id = seq[seq.indexOf(current.id) + 1]; if (id) openArticle(id, activePath) }; $('reader').addEventListener('click', e => { if (e.target === $('reader')) $('reader').close() }); document.addEventListener('keydown', e => { if (e.key === '/' && !$('reader').open && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { e.preventDefault(); $('search').focus() } }); document.querySelectorAll('.navlink').forEach(a => a.addEventListener('click', () => { document.querySelectorAll('.navlink').forEach(n => n.classList.remove('active')); a.classList.add('active'); if (a.hash === '#library') { savedOnly = false; render() } })); render();

@@ -281,7 +281,7 @@ def create_article(item: ArticleInput, response: Response):
         <div class="nn-button-row"><button id="lstm-step" class="nn-demo-button primary" type="button">Process timestep</button><button id="lstm-reset" class="nn-demo-button" type="button">Reset sequence</button></div>
         <p id="lstm-result" class="nn-live-result" aria-live="polite">Start with c₀ = 0. Adjust the gates, then process a timestep.</p>
     </section>
-    <h2>Numerical cell update</h2><p>Suppose <var>c</var><sub>t−1</sub>=0.6, <var>f</var><sub>t</sub>=0.8, <var>i</var><sub>t</sub>=0.4, <var>g</var><sub>t</sub>=0.5, and <var>o</var><sub>t</sub>=0.7. Then <var>c</var><sub>t</sub>=0.8(0.6)+0.4(0.5)=0.68. Since tanh(0.68)≈0.591, <var>h</var><sub>t</sub>≈0.7(0.591)=0.414. The next timestep receives this cell state and hidden state.</p>
+    <h2>Numerical cell update</h2><div class="worked-example"><p><strong>Given.</strong> Previous cell state <var>c</var><sub>t−1</sub> = 0.6; forget, input, candidate, and output values are <var>f</var><sub>t</sub> = 0.8, <var>i</var><sub>t</sub> = 0.4, <var>g</var><sub>t</sub> = 0.5, and <var>o</var><sub>t</sub> = 0.7.</p><p><strong>Update the cell state.</strong></p><p class="nn-equation"><var>c</var><sub>t</sub> = f<sub>t</sub>c<sub>t−1</sub> + i<sub>t</sub>g<sub>t</sub> = 0.8(0.6) + 0.4(0.5) = 0.68</p><p><strong>Compute the exposed hidden state.</strong></p><p class="nn-equation">tanh(0.68) ≈ 0.591<br><var>h</var><sub>t</sub> = o<sub>t</sub>tanh(c<sub>t</sub>) ≈ 0.7(0.591) = 0.414</p><p><strong>Interpretation.</strong> The next timestep receives both <var>c</var><sub>t</sub> and <var>h</var><sub>t</sub>; they carry related but distinct state.</p></div>
     <h2>Training and sequence processing</h2><p>The same weights are reused at each timestep. Training typically unfolds the recurrence over a sequence and uses backpropagation through time. The additive cell update provides a path whose derivative includes the forget gate; when that gate stays near one, information and gradients can pass more easily. Gates themselves are learned and can still saturate, so vanishing/exploding gradients and generalization concerns are not eliminated.</p>
     <pre><code class="language-python"># PyTorch: batch_first means input shape is (batch, time, features)
 import torch
@@ -402,7 +402,7 @@ console.log(callbacks.map(callback =&gt; callback())); // [0, 1, 2]</code></pre>
         <div id="cnn-pooled-wrap" hidden><h4>Pooled feature map</h4><div id="cnn-pooled-map" class="matrix-grid small-matrix"></div></div>
     </section>
     <h2>Worked example</h2>
-    <p>With a 5 × 5 input, a 3 × 3 kernel, stride 1, and no padding, the output is 3 × 3: <var>⌊(5 − 3)/1⌋ + 1 = 3</var>. Increasing stride to 2 gives 2 × 2 because the floor is applied. Padding of one zero on each side changes the padded input to 7 × 7; with stride 1 the output becomes 5 × 5. Padding controls boundary coverage and dimensions; it does not add learned information.</p>
+    <div class="worked-example"><p><strong>Given.</strong> A <var>5 × 5</var> input and a <var>3 × 3</var> kernel. Let <var>N</var> be input width, <var>F</var> kernel width, <var>P</var> padding per side, and <var>S</var> stride.</p><p><strong>Formula.</strong> For dilation 1, output width (and likewise height) is:</p><p class="nn-equation">⌊(N + 2P − F)/S⌋ + 1</p><p><strong>Substitute the settings.</strong></p><p class="nn-equation">P = 0, S = 1: ⌊(5 + 0 − 3)/1⌋ + 1 = 3<br>P = 0, S = 2: ⌊(5 + 0 − 3)/2⌋ + 1 = 2<br>P = 1, S = 1: ⌊(5 + 2 − 3)/1⌋ + 1 = 5</p><p><strong>Interpretation.</strong> The outputs are <var>3 × 3</var>, <var>2 × 2</var>, and <var>5 × 5</var>. Padding changes boundary coverage and dimensions; it does not add learned information.</p></div>
     <h2>Pooling and architecture</h2>
     <p>Max pooling takes the largest value in each local window; average pooling takes its mean. Pooling reduces spatial dimensions, but can discard location detail and is not mandatory in every modern architecture. A common image path is convolution → activation → optional pooling, repeated before a classifier. Early layers often respond to local patterns; later layers combine them. A filter's parameters are shared across locations, while different filters learn different responses.</p>
     <h2>Practical Python example</h2>
@@ -460,7 +460,7 @@ print(conv2d(image, identity, padding=1))  # same values as the input</code></pr
     <h2>Fixed-size window</h2>
     <p>For a window of length <var>k</var>, calculate the first sum once. To move one position right, subtract the outgoing value and add the incoming value:</p>
     <p class="nn-equation">sum<sub>next</sub> = sum<sub>current</sub> − outgoing + incoming</p>
-    <p>For [2, 1, 5, 1, 3, 2] and k=3, the first sum is 8. The next is 8−2+1=7; next is 7−1+3=9; next is 9−5+2=6. The maximum is 9 over [5,1,3]. The first window takes O(k) time to sum, each later window takes O(1), and total time is O(n).</p>
+    <div class="worked-example"><p><strong>Given.</strong> Values <code>[2, 1, 5, 1, 3, 2]</code>, fixed window size <var>k</var> = 3.</p><p><strong>Initialize by summing the first window.</strong></p><p class="nn-equation">2 + 1 + 5 = 8</p><p><strong>Slide right using the previous sum.</strong> Subtract the outgoing item and add the incoming item.</p><p class="nn-equation">8 − 2 + 1 = 7<br>7 − 1 + 3 = 9<br>9 − 5 + 2 = 6</p><p><strong>Result and cost.</strong> The maximum is <var>9</var> for <code>[5, 1, 3]</code>. The first sum costs <var>O(k)</var>; each later shift costs <var>O(1)</var>, for <var>O(n)</var> total time and <var>O(1)</var> extra space.</p></div>
     <section class="nn-demo" aria-labelledby="window-demo-title"><h3 id="window-demo-title">Move a window through the sequence</h3>
         <label class="nn-select-label">Window type <select id="window-mode"><option value="fixed">Fixed size: maximum sum</option><option value="variable">Variable size: longest sum ≤ target (non-negative values)</option></select></label>
         <div class="nn-control-grid"><label id="window-size-label">Window length k <output id="window-size-value">3</output><input id="window-size" type="range" min="1" max="6" value="3" step="1"></label><label id="window-target-label" hidden>Target sum <output id="window-target-value">7</output><input id="window-target" type="range" min="2" max="14" value="7" step="1"></label></div>
@@ -526,7 +526,7 @@ print(max_fixed_sum([2, 1, 5, 1, 3, 2], 3))  # (9, 2)</code></pre>
                 if (index === high && low <= high) tags.push('high');
                 return `<div class="bs-cell ${tags.join(' ')}" aria-label="Index ${index}, value ${value}${tags.length ? ', ' + tags.join(', ') : ''}"><small>${tags.join(' / ') || 'index ' + index}</small><b>${value}</b></div>`;
             }).join('');
-            state.textContent = message || `Target ${target.value}. Candidate interval: [${low}, ${high}].`;
+            window.conceptLabMath.setText(state, message || `Target ${target.value}. Candidate interval: [${low}, ${high}].`);
             step.disabled = done;
         }
         function reset() { low = 0; high = values.length - 1; done = false; step.textContent = 'Compare middle'; render(); }
@@ -551,7 +551,7 @@ print(max_fixed_sum([2, 1, 5, 1, 3, 2], 3))  # (9, 2)</code></pre>
         function render() {
             tasksEl.innerHTML = tasks.map(task => `<div class="process-task"><b>Task ${task.name}</b><span>${task.remaining ? `${task.remaining} time units remaining` : 'Complete'}</span><div class="process-task-bar"><i style="width:${100 * (task.total - task.remaining) / task.total}%"></i></div></div>`).join('');
             timelineEl.innerHTML = timeline.length ? timeline.map(item => `<span class="process-slot"><small>t${item.tick} · core ${item.core}</small><b>${item.name}</b></span>`).join('') : '<span class="process-empty">No execution yet</span>';
-            result.textContent = finished ? `All tasks complete after ${tick} time units with ${select.value} core(s).` : `Elapsed time: ${tick}. Each core runs at most one task per time unit; task order rotates.`;
+            window.conceptLabMath.setText(result, finished ? `All tasks complete after ${tick} time units with ${select.value} core(s).` : `Elapsed time: ${tick}. Each core runs at most one task per time unit; task order rotates.`);
             stepButton.disabled = finished; runButton.disabled = finished;
         }
         function reset() { tasks = initial.map(task => ({ ...task, remaining: task.total })); timeline = []; tick = 0; cursor = 0; finished = false; render(); }
@@ -597,7 +597,7 @@ print(max_fixed_sum([2, 1, 5, 1, 3, 2], 3))  # (9, 2)</code></pre>
         };
         function render(stage) {
             const data = stages[stage];
-            result.textContent = data.text;
+            window.conceptLabMath.setText(result, data.text);
             target.innerHTML = data.tables.map(([name, columns, rows]) => `<section class="normalization-table"><h4>${name}</h4><div class="table-scroll"><table><thead><tr>${columns.map(column => `<th scope="col">${column}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(value => `<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
             root.querySelectorAll('[data-normal-form]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.normalForm === stage)));
         }
@@ -643,9 +643,9 @@ print(max_fixed_sum([2, 1, 5, 1, 3, 2], 3))  # (9, 2)</code></pre>
             cell = forget * previous + input * candidate;
             const hidden = output * Math.tanh(cell);
             timestep++;
-            result.textContent = `Step ${timestep}: c${timestep} = ${format(forget)} × ${format(previous)} + ${format(input)} × ${format(candidate)} = ${format(cell)}; h${timestep} = ${format(output)} × tanh(${format(cell)}) = ${format(hidden)}.`;
+            window.conceptLabMath.setText(result, `Step ${timestep}: c${timestep} = ${format(forget)} × ${format(previous)} + ${format(input)} × ${format(candidate)} = ${format(cell)}; h${timestep} = ${format(output)} × tanh(${format(cell)}) = ${format(hidden)}.`);
         });
-        $(root, '#lstm-reset').addEventListener('click', () => { cell = 0; timestep = 0; result.textContent = 'Start with c₀ = 0. Adjust the gates, then process a timestep.'; });
+        $(root, '#lstm-reset').addEventListener('click', () => { cell = 0; timestep = 0; window.conceptLabMath.setText(result, 'Start with c₀ = 0. Adjust the gates, then process a timestep.'); });
         updateLabels();
     }
 
@@ -717,7 +717,7 @@ print(max_fixed_sum([2, 1, 5, 1, 3, 2], 3))  # (9, 2)</code></pre>
                 for (let r = 0; r + 1 < rows; r += 2) { const row = []; for (let c = 0; c + 1 < cols; c += 2) row.push(Math.max(output[r][c], output[r][c + 1], output[r + 1][c], output[r + 1][c + 1])); pooled.push(row); }
                 if (pooled.length) matrix(pooledEl, pooled, 'pooled-cell'); else pooledEl.textContent = 'Feature map is smaller than 2 × 2.';
             }
-            result.textContent = `${kernelNames[selector.value]} · stride ${stride} · padding ${padding} · output ${rows} × ${cols}. At position (${outR}, ${outC}), cross-correlation = ${format(output[outR][outC])}.`;
+            window.conceptLabMath.setText(result, `${kernelNames[selector.value]} · stride ${stride} · padding ${padding} · output ${rows} × ${cols}. At position (${outR}, ${outC}), cross-correlation = ${format(output[outR][outC])}.`);
         }
         [selector, strideEl, paddingEl, poolingEl].forEach(control => control.addEventListener('change', () => { cursor = 0; render(); }));
         $(root, '#cnn-step').addEventListener('click', () => { cursor = (cursor + 1) % (output.length * output[0].length); render(); });
@@ -744,9 +744,9 @@ print(max_fixed_sum([2, 1, 5, 1, 3, 2], 3))  # (9, 2)</code></pre>
             $(root, '#window-size-label').hidden = mode.value !== 'fixed';
             $(root, '#window-target-label').hidden = mode.value !== 'variable';
             if (mode.value === 'fixed') {
-                result.textContent = done ? `All ${values.length - Number(size.value) + 1} windows checked. Maximum sum ${best.sum} at indexes ${best.start}–${best.end}.` : `Window [${fixedStart}, ${fixedStart + Number(size.value) - 1}] has sum ${sum}. Best so far: ${best.length ? best.sum : sum}.`;
+                window.conceptLabMath.setText(result, done ? `All ${values.length - Number(size.value) + 1} windows checked. Maximum sum ${best.sum} at indexes ${best.start}–${best.end}.` : `Window [${fixedStart}, ${fixedStart + Number(size.value) - 1}] has sum ${sum}. Best so far: ${best.length ? best.sum : sum}.`);
             } else {
-                result.textContent = done ? `Finished. Longest valid range is [${best.left}, ${best.right}] (length ${best.length}, sum ${best.sum}).` : `Current window [${left}, ${right}] has sum ${sum}; target ≤ ${target.value}. Best length so far: ${best.length}.`;
+                window.conceptLabMath.setText(result, done ? `Finished. Longest valid range is [${best.left}, ${best.right}] (length ${best.length}, sum ${best.sum}).` : `Current window [${left}, ${right}] has sum ${sum}; target ≤ ${target.value}. Best length so far: ${best.length}.`);
             }
             $(root, '#window-step').disabled = done;
         }

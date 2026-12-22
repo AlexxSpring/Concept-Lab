@@ -2114,3 +2114,280 @@ dialog::backdrop {
         min-width: 0
     }
 }
+
+/* Shared reading polish: readable prose, math, tables, and code across every article. */
+#article {
+    max-width: 1000px;
+    line-height: 1.68
+}
+
+#article > h1 {
+    max-width: 24ch;
+    line-height: 1.12;
+    text-wrap: balance
+}
+
+#article h2 {
+    margin: 38px 0 12px;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+    text-wrap: balance
+}
+
+#article h3 {
+    line-height: 1.32
+}
+
+#article p {
+    max-width: 78ch;
+    line-height: 1.72;
+    margin: 11px 0 16px
+}
+
+#article ul,
+#article ol {
+    max-width: 78ch;
+    padding-left: 1.45rem;
+    margin: 12px 0 20px;
+    line-height: 1.65
+}
+
+#article li + li {
+    margin-top: 6px
+}
+
+#article a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px
+}
+
+#article .nn-callout > strong,
+#article .nn-callout > h3 {
+    color: #284c31
+}
+
+#article .worked-example {
+    max-width: 82ch;
+    margin: 18px 0 24px;
+    padding: 5px 18px 9px;
+    border-left: 3px solid #629a65;
+    background: #fbfcfa
+}
+
+#article .worked-example p {
+    margin: 10px 0
+}
+
+#article .worked-example > p:first-child {
+    margin-top: 12px
+}
+
+#article .worked-example > p:last-child {
+    margin-bottom: 12px
+}
+
+#article .article-related {
+    margin-top: 46px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line)
+}
+
+#article .related-concept-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font: inherit;
+    font-weight: 650;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+#article .related-concept-link:hover {
+    color: #143b2b
+}
+
+#article .nn-equation {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: normal;
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1.55
+}
+
+#article .math-display {
+    display: block;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 8px 10px 12px;
+    margin: 14px 0;
+    border-left: 3px solid #629a65;
+    background: #f4f7f2;
+    border-radius: 0 7px 7px 0;
+    color: #20392b
+}
+
+#article .katex-display {
+    max-width: 100%;
+    margin: .45em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .2em 0 .35em
+}
+
+#article .katex-display > .katex {
+    max-width: none
+}
+
+#article .katex {
+    font-size: 1.04em
+}
+
+#article .table-scroll,
+#article .normalization-table {
+    max-width: 100%;
+    overflow-x: auto
+}
+
+#article table {
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 14px;
+    line-height: 1.5
+}
+
+#article th,
+#article td {
+    padding: 9px 12px;
+    border: 1px solid #dce5da;
+    text-align: left;
+    vertical-align: top
+}
+
+#article th {
+    background: #edf4eb;
+    color: #294c32;
+    font-weight: 700
+}
+
+#article pre {
+    position: relative;
+    max-width: 100%;
+    overflow: auto;
+    tab-size: 4;
+    scrollbar-color: #688772 #1d3228
+}
+
+#article pre code {
+    display: block;
+    min-width: max-content;
+    padding-right: 54px;
+    white-space: pre
+}
+
+#article pre.has-copy {
+    padding-top: 42px
+}
+
+#article .code-copy {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    right: 8px;
+    padding: 5px 10px;
+    border: 1px solid #78917e;
+    border-radius: 6px;
+    background: #294436;
+    color: #eff7ee;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer
+}
+
+#article .code-copy:hover,
+#article .code-copy:focus-visible {
+    background: #365844;
+    outline: 2px solid #b1d49e;
+    outline-offset: 2px
+}
+
+#article .token.comment,
+#article .token.prolog,
+#article .token.doctype,
+#article .token.cdata {
+    color: #9bb5a0
+}
+
+#article .token.keyword,
+#article .token.selector,
+#article .token.atrule {
+    color: #d2a7ff
+}
+
+#article .token.string,
+#article .token.char,
+#article .token.attr-value,
+#article .token.inserted {
+    color: #b7e39a
+}
+
+#article .token.number,
+#article .token.boolean,
+#article .token.constant,
+#article .token.symbol {
+    color: #f3cb8f
+}
+
+#article .token.function,
+#article .token.class-name {
+    color: #8ed4d0
+}
+
+#article .token.operator,
+#article .token.punctuation {
+    color: #d6e4d9
+}
+
+#article .token.parameter,
+#article .token.variable {
+    color: #f0bd9b
+}
+
+#article .token.deleted {
+    color: #f28d87
+}
+
+#article .math-fallback .math-display {
+    overflow-wrap: anywhere
+}
+
+@media (max-width: 640px) {
+    #article {
+        font-size: 15px
+    }
+
+    #article h2 {
+        margin-top: 32px
+    }
+
+    #article .math-display {
+        margin-inline: -2px;
+        padding-inline: 8px;
+        font-size: 15px
+    }
+
+    #article .katex {
+        font-size: 1em
+    }
+
+    #article pre {
+        margin-inline: 0;
+        padding-inline: 13px
+    }
+}

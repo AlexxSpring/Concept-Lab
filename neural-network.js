@@ -99,7 +99,7 @@
         <p id="nn-forward-result" class="nn-live-result" aria-live="polite">Start with the selected input, then reveal each calculation in order.</p>
     </section>
     <h3>A numerical forward pass</h3>
-    <p>For the single neuron above, let <var>x</var> = (2, 3), <var>w</var> = (0.5, −1), and <var>b</var> = 1. The weighted sum is <var>z</var> = 2(0.5) + 3(−1) + 1 = −1. Applying ReLU, <var>a</var> = max(0, −1) = 0. This calculation is inference for one unit; it does not update the parameters.</p>
+    <div class="worked-example"><p><strong>Given.</strong> Inputs <var>x</var> = (2, 3), weights <var>w</var> = (0.5, −1), and bias <var>b</var> = 1.</p><p><strong>Compute the weighted sum, then apply ReLU.</strong></p><p class="nn-equation"><var>z</var> = 2(0.5) + 3(−1) + 1 = −1<br><var>a</var> = max(0, −1) = 0</p><p><strong>Interpretation.</strong> This is inference for one unit. It computes an output but does not update the parameters.</p></div>
 
     <h2>Loss: measure the prediction error</h2>
     <p>A loss function turns a prediction and target into a number that an optimizer can try to reduce. For a regression target, mean squared error is common. For binary classification, binary cross-entropy is commonly paired with a sigmoid probability. For multiple classes, a softmax output is commonly paired with categorical cross-entropy. Choose the output and loss together; a low training loss alone does not guarantee useful predictions on new data.</p>
@@ -109,7 +109,7 @@
     <p>Backpropagation applies the chain rule to compute how the loss changes with each weight and bias. It sends derivatives from the output toward earlier layers, reusing intermediate results from the forward pass. Backpropagation computes gradients; it is not itself the parameter-update rule.</p>
     <p>Gradient descent changes parameters in the direction that locally reduces the loss: <var>θ</var><sub>new</sub> = <var>θ</var><sub>old</sub> − <var>η∇</var><sub>θ</sub><var>L</var>. Here <var>η</var> is the learning rate. If it is too large, updates can overshoot; if too small, learning can be slow. Modern optimizers may adapt update scales, but they still use gradients.</p>
     <h3>One weight update by hand</h3>
-    <p>Use <var>x</var> = (2, 3), <var>w</var> = (0.5, −0.2), <var>b</var> = −0.1, ReLU, and target <var>y</var> = 1. The pre-activation is 0.3, so <var>ŷ</var> = 0.3 and <var>L</var> = ½(0.3 − 1)² = 0.245. While the unit is active, <var>∂L/∂w</var><sub>1</sub> = (ŷ − y)<var>x</var><sub>1</sub> = −1.4. With <var>η</var> = 0.1 and the other parameters held fixed, <var>w</var><sub>1</sub> becomes 0.64. The new output is 0.58 and this example's loss becomes 0.0882. A batch update would combine gradients from multiple examples.</p>
+    <div class="worked-example"><p><strong>Given.</strong> <var>x</var> = (2, 3), <var>w</var> = (0.5, −0.2), <var>b</var> = −0.1, target <var>y</var> = 1, and learning rate <var>η</var> = 0.1. Use ReLU and squared error <var>L = ½(ŷ − y)²</var>.</p><p><strong>Forward pass and loss.</strong></p><p class="nn-equation"><var>z</var> = 0.5(2) − 0.2(3) − 0.1 = 0.3<br><var>ŷ</var> = ReLU(0.3) = 0.3<br><var>L</var> = ½(0.3 − 1)² = 0.245</p><p><strong>Gradient and update.</strong> The unit is active, so the ReLU derivative is 1. Hold the other parameters fixed:</p><p class="nn-equation">∂L/∂w<sub>1</sub> = (ŷ − y)x<sub>1</sub> = (0.3 − 1)(2) = −1.4<br>w<sub>1,new</sub> = 0.5 − 0.1(−1.4) = 0.64</p><p><strong>Check the result.</strong> The new prediction is 0.58 and the loss is ½(0.58 − 1)² = 0.0882. A batch update would combine gradients from multiple examples.</p></div>
     <pre><code class="language-python"># One gradient-descent step for y_hat = w * x
 xs = [1.0, 2.0, 3.0]
 ys = [2.0, 4.0, 6.0]
@@ -267,7 +267,7 @@ print([round(predict(x), 3) for x in examples])
             const values = Object.fromEntries(ids.map(id => [id, Number(inputs[id].value)]));
             ids.forEach(id => { valueLabels[id].textContent = format(values[id], 1); });
             const z = values.x1 * values.w1 + values.x2 * values.w2 + values.b;
-            result.textContent = `z = ${format(values.x1, 1)}(${format(values.w1, 1)}) + ${format(values.x2, 1)}(${format(values.w2, 1)}) + ${format(values.b, 1)} = ${format(z)}; ReLU(z) = ${format(Math.max(0, z))}`;
+            window.conceptLabMath.setText(result, `z = ${format(values.x1, 1)}(${format(values.w1, 1)}) + ${format(values.x2, 1)}(${format(values.w2, 1)}) + ${format(values.b, 1)} = ${format(z)}; ReLU(z) = ${format(Math.max(0, z))}`);
         };
         ids.forEach(id => inputs[id].addEventListener('input', render));
         render();
@@ -298,7 +298,7 @@ print([round(predict(x), 3) for x in examples])
             point.setAttribute('cx', xPosition(value).toFixed(1));
             point.setAttribute('cy', yPosition(output).toFixed(1));
             inputValue.textContent = format(value, 1);
-            result.textContent = `${activationNames[selected]}(${format(value, 1)}) = ${format(output, 3)}`;
+            window.conceptLabMath.setText(result, `${activationNames[selected]}(${format(value, 1)}) = ${format(output, 3)}`);
             chart.setAttribute('aria-label', `Graph of the ${activationNames[selected]} activation function. At input ${format(value, 1)}, output is ${format(output, 3)}.`);
             buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.activation === selected)));
         }
@@ -324,17 +324,17 @@ print([round(predict(x), 3) for x in examples])
             stage = 0;
             stepButton.disabled = false;
             stepButton.textContent = 'Show hidden sums';
-            result.textContent = `Input x = ${formatPair(values)}. The hidden units use z₁ = x₁ − x₂ and z₂ = x₂ − x₁.`;
+            window.conceptLabMath.setText(result, `Input x = ${formatPair(values)}. The hidden units use z₁ = x₁ − x₂ and z₂ = x₂ − x₁.`);
         }
         stepButton.addEventListener('click', () => {
             if (stage === 0) {
-                result.textContent = `Hidden pre-activations: z₁ = ${format(values[0], 1)} − ${format(values[1], 1)} = ${format(sums[0], 1)}; z₂ = ${format(values[1], 1)} − ${format(values[0], 1)} = ${format(sums[1], 1)}.`;
+                window.conceptLabMath.setText(result, `Hidden pre-activations: z₁ = ${format(values[0], 1)} − ${format(values[1], 1)} = ${format(sums[0], 1)}; z₂ = ${format(values[1], 1)} − ${format(values[0], 1)} = ${format(sums[1], 1)}.`);
                 stepButton.textContent = 'Apply ReLU';
             } else if (stage === 1) {
-                result.textContent = `Apply ReLU: h₁ = max(0, ${format(sums[0], 1)}) = ${format(hidden[0], 1)}; h₂ = max(0, ${format(sums[1], 1)}) = ${format(hidden[1], 1)}.`;
+                window.conceptLabMath.setText(result, `Apply ReLU: h₁ = max(0, ${format(sums[0], 1)}) = ${format(hidden[0], 1)}; h₂ = max(0, ${format(sums[1], 1)}) = ${format(hidden[1], 1)}.`);
                 stepButton.textContent = 'Compute output';
             } else {
-                result.textContent = `Output ŷ = h₁ + h₂ = ${format(hidden[0], 1)} + ${format(hidden[1], 1)} = ${format(hidden[0] + hidden[1], 1)}. For these binary inputs, this equals XOR.`;
+                window.conceptLabMath.setText(result, `Output ŷ = h₁ + h₂ = ${format(hidden[0], 1)} + ${format(hidden[1], 1)} = ${format(hidden[0] + hidden[1], 1)}. For these binary inputs, this equals XOR.`);
                 stepButton.textContent = 'Forward pass complete';
                 stepButton.disabled = true;
             }
@@ -384,7 +384,7 @@ print([round(predict(x), 3) for x in examples])
             point.setAttribute('cx', xPosition(weight).toFixed(1));
             point.setAttribute('cy', yPosition(loss).toFixed(1));
             trail.setAttribute('points', history.map(item => `${xPosition(item).toFixed(1)},${yPosition(lossAt(item)).toFixed(1)}`).join(' '));
-            result.textContent = `Step ${step} · w = ${format(weight, 3)} · loss = ${format(loss, 3)} · gradient = ${format(gradient, 3)}`;
+            window.conceptLabMath.setText(result, `Step ${step} · w = ${format(weight, 3)} · loss = ${format(loss, 3)} · gradient = ${format(gradient, 3)}`);
             chartElement.setAttribute('aria-label', `Quadratic loss curve. Current weight ${format(weight, 3)} has loss ${format(loss, 3)} at step ${step}.`);
         }
         function takeStep() {
