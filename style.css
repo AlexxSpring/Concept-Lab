@@ -1572,6 +1572,372 @@ dialog::backdrop {
     }
 }
 
+.library-more {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 0
+}
+
+.curriculum-modules {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px
+}
+
+.curriculum-module,
+.curriculum-related {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fbfcfa
+}
+
+.curriculum-module summary,
+.curriculum-related summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    color: #294c37;
+    cursor: pointer;
+    font-size: 13px
+}
+
+.curriculum-module summary span {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 11px
+}
+
+.curriculum-module > p {
+    margin: 0 12px 9px;
+    font-size: 13px
+}
+
+.curriculum-module > .progress {
+    margin: 0 12px 8px
+}
+
+.curriculum-module ol,
+.curriculum-related ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 4px 12px 12px 30px
+}
+
+.curriculum-module li,
+.curriculum-related li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px
+}
+
+.module-lesson {
+    min-width: 0;
+    border: 0;
+    padding: 3px 0;
+    color: #28593f;
+    background: transparent;
+    text-align: left;
+    cursor: pointer
+}
+
+.module-lesson:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px
+}
+
+.curriculum-module li small {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 10px
+}
+
+.curriculum-related {
+    margin-top: 10px
+}
+
+.math-plot {
+    display: block;
+    width: min(100%, 560px);
+    height: auto;
+    margin: 16px auto 10px;
+    overflow: visible;
+    border: 1px solid #dce6dd;
+    border-radius: 9px;
+    background: #fff
+}
+
+.plot-axis {
+    stroke: #9baa9e;
+    stroke-width: 1.2
+}
+
+.contour {
+    fill: none;
+    stroke: #d7e1d7;
+    stroke-width: 1.5
+}
+
+.vector-input,
+.vector-output,
+.plot-trail,
+.plot-fit,
+.plot-bias,
+.plot-variance,
+.plot-threshold,
+.plot-marker {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.vector-input {
+    stroke: #587caa;
+    stroke-width: 3
+}
+
+.vector-output,
+.plot-fit {
+    stroke: #348256;
+    stroke-width: 3
+}
+
+.plot-trail {
+    stroke: #ca8844;
+    stroke-width: 2;
+    stroke-dasharray: 4 3
+}
+
+.plot-point,
+#la-output-point,
+#grad-point,
+#logit-point,
+#bv-point,
+#opt-point {
+    fill: #d16f39;
+    stroke: #fff;
+    stroke-width: 2
+}
+
+.plot-bias {
+    stroke: #7960a7;
+    stroke-width: 2.5
+}
+
+.plot-variance {
+    stroke: #d28b34;
+    stroke-width: 2.5
+}
+
+.plot-threshold {
+    stroke: #9b6947;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4
+}
+
+.plot-marker {
+    stroke: #365e84;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3
+}
+
+.la-key-input,
+.la-key-output,
+.bv-bias-key,
+.bv-var-key,
+.bv-test-key {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 12px;
+    color: var(--muted);
+    font-size: 12px
+}
+
+.la-key-input::before,
+.la-key-output::before,
+.bv-bias-key::before,
+.bv-var-key::before,
+.bv-test-key::before {
+    width: 13px;
+    height: 3px;
+    margin-right: 5px;
+    background: #587caa;
+    content: ""
+}
+
+.la-key-output::before,
+.bv-test-key::before {
+    background: #348256
+}
+
+.bv-bias-key::before {
+    background: #7960a7
+}
+
+.bv-var-key::before {
+    background: #d28b34
+}
+
+.bayes-bars {
+    display: flex;
+    min-height: 42px;
+    margin: 16px 0 8px;
+    overflow: hidden;
+    border: 1px solid #d9e2d9;
+    border-radius: 7px;
+    background: #f5f7f3
+}
+
+.bayes-bars span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 7px 4px;
+    overflow: hidden;
+    color: #173820;
+    font-size: 11px;
+    text-align: center
+}
+
+.bayes-true {
+    background: #b8d8b6
+}
+
+.bayes-false {
+    background: #edd7b9
+}
+
+.paradigm-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    margin-top: 12px
+}
+
+.paradigm-flow span {
+    padding: 10px;
+    border: 1px solid #d9e3da;
+    border-radius: 7px;
+    color: #34523e;
+    background: #fff;
+    font-size: 12px
+}
+
+.prep-check {
+    grid-template-columns: auto 1fr !important;
+    justify-content: start
+}
+
+.prep-check input {
+    grid-column: auto !important;
+    width: auto !important
+}
+
+#prep-table {
+    margin-top: 12px
+}
+
+#prep-table table,
+.eval-matrix table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px
+}
+
+#prep-table th,
+#prep-table td,
+.eval-matrix th,
+.eval-matrix td {
+    padding: 7px 9px;
+    border: 1px solid #dce4dc;
+    text-align: left
+}
+
+#prep-table th,
+.eval-matrix th {
+    color: #304b39;
+    background: #eaf1e8
+}
+
+.data-point {
+    fill: #d16f39;
+    stroke: #fff;
+    stroke-width: 1.5
+}
+
+.test-point {
+    fill: #fff;
+    stroke: #627fa4;
+    stroke-width: 2
+}
+
+.eval-matrix {
+    max-width: 480px;
+    margin: 12px auto
+}
+
+.eval-fold-grid {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px
+}
+
+.eval-fold {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 7px;
+    border: 1px solid #dce4dc;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 11px
+}
+
+.eval-fold.current {
+    border-color: #629a65;
+    box-shadow: inset 3px 0 #629a65
+}
+
+.eval-fold > div {
+    display: flex;
+    gap: 3px
+}
+
+.eval-fold span {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    color: #34523e;
+    background: #e6eee5
+}
+
+.eval-fold span.validation {
+    color: #4c351d;
+    background: #f0dcbf
+}
+
+@media (max-width: 680px) {
+    .curriculum-module li {
+        align-items: flex-start
+    }
+
+    .curriculum-module li small {
+        white-space: nowrap
+    }
+
+    .eval-fold > div {
+        flex-wrap: wrap
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto
