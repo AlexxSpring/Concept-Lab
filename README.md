@@ -11,6 +11,11 @@ Open index.html in your browser, or serve the folder with Python:
 Then open http://localhost:8000.
 
 
+## Deployed 
+
+https://concept-labx.netlify.app/
+
+
 ## Customize
 
 - index.html: site layout and branding.
