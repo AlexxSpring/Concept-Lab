@@ -810,9 +810,10 @@ footer {
 }
 
 dialog {
-    max-width: 800px;
+    max-width: 1080px;
     width: calc(100% - 30px);
     max-height: 90vh;
+    overflow-y: auto;
     border: 1px solid #cbd7cd;
     border-radius: 14px;
     color: var(--ink);
@@ -827,7 +828,7 @@ dialog::backdrop {
 }
 
 .reader-shell {
-    padding: 28px 40px
+    padding: 28px clamp(20px, 5vw, 56px)
 }
 
 .reader-top,
@@ -885,6 +886,332 @@ dialog::backdrop {
     font-size: 14px;
     font-weight: 700;
     margin-top: 35px
+}
+
+#article {
+    max-width: 940px;
+    margin: 0 auto
+}
+
+#article h1 {
+    margin-top: 14px
+}
+
+#article h3 {
+    font-size: 19px;
+    letter-spacing: -.35px;
+    margin: 22px 0 8px
+}
+
+#article p {
+    max-width: 76ch
+}
+
+#article .nn-callout,
+#article .nn-demo {
+    background: #f3f7f1;
+    border: 1px solid #d8e5d7;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 24px 0
+}
+
+#article .nn-callout {
+    border-left: 4px solid #629a65
+}
+
+#article .nn-callout p,
+#article .nn-demo p:last-child {
+    margin-bottom: 0
+}
+
+#article .nn-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0
+}
+
+#article .nn-comparison section {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: #fbfcfa
+}
+
+#article .nn-comparison h3 {
+    margin-top: 0
+}
+
+#article .nn-comparison p {
+    margin-bottom: 0
+}
+
+#article .nn-equation {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 14px 18px;
+    border-left: 3px solid #629a65;
+    background: #f4f7f2;
+    color: #20392b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    white-space: nowrap
+}
+
+#article .nn-figure {
+    margin: 22px 0 28px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fbfcfa
+}
+
+#article .nn-architecture {
+    display: block;
+    width: min(100%, 760px);
+    height: auto;
+    margin: 0 auto
+}
+
+.nn-edges path {
+    fill: none;
+    stroke: #8da696;
+    stroke-width: 2
+}
+
+.nn-layer-label {
+    fill: #34523e;
+    font: 700 17px system-ui, sans-serif
+}
+
+.nn-small-label {
+    fill: #64766b;
+    font: 14px system-ui, sans-serif
+}
+
+.nn-node circle {
+    fill: #e4eee0;
+    stroke: #376448;
+    stroke-width: 2
+}
+
+.nn-node text {
+    fill: #20392b;
+    font: 700 17px system-ui, sans-serif
+}
+
+.nn-hidden circle {
+    fill: #f1edda;
+    stroke: #8e7837
+}
+
+.nn-output circle {
+    fill: #dcecf1;
+    stroke: #38617b
+}
+
+#article .nn-figure figcaption {
+    max-width: 76ch;
+    margin: 8px auto 2px;
+    color: var(--muted);
+    font-size: 13px
+}
+
+#article .nn-demo h3 {
+    margin: 0 0 10px
+}
+
+.nn-control-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 22px;
+    margin: 16px 0
+}
+
+.nn-control-grid label,
+.nn-range-label,
+.nn-select-label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 5px 12px;
+    color: #30473a;
+    font-size: 14px;
+    font-weight: 650
+}
+
+.nn-control-grid output,
+.nn-range-label output {
+    color: #536a59;
+    font-family: Consolas, monospace;
+    font-size: 13px
+}
+
+.nn-control-grid input,
+.nn-range-label input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: #276244
+}
+
+.nn-bias-control {
+    grid-column: 1 / -1
+}
+
+.nn-live-result {
+    margin: 16px 0 0 !important;
+    padding: 12px 14px;
+    border-left: 3px solid #629a65;
+    border-radius: 5px;
+    background: #fff;
+    color: #20392b !important;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px !important;
+    overflow-wrap: anywhere
+}
+
+.nn-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 12px 0
+}
+
+.nn-demo-button {
+    border: 1px solid #bfd0c2;
+    border-radius: 7px;
+    padding: 8px 12px;
+    color: #235b45;
+    background: #fff;
+    font-weight: 650;
+    font-size: 14px
+}
+
+.nn-demo-button:hover,
+.nn-demo-button[aria-pressed="true"] {
+    background: #e4eee0;
+    border-color: #83a88c
+}
+
+.nn-demo-button.primary {
+    color: #fff;
+    background: #1e5039;
+    border-color: #1e5039
+}
+
+.nn-demo-button.primary:hover {
+    background: #306b4c
+}
+
+.nn-demo-button:disabled {
+    opacity: .65;
+    cursor: default
+}
+
+.nn-select-label {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+    margin: 8px 0 14px
+}
+
+.nn-select-label select {
+    width: 100%;
+    border: 1px solid #bfd0c2;
+    border-radius: 7px;
+    padding: 8px 10px;
+    color: var(--ink);
+    background: #fff;
+    font: inherit
+}
+
+.nn-chart {
+    display: block;
+    width: min(100%, 600px);
+    height: auto;
+    margin: 14px auto 4px;
+    background: #fff;
+    border: 1px solid #e0e8e0;
+    border-radius: 9px
+}
+
+.nn-axis {
+    stroke: #91a196;
+    stroke-width: 1.2
+}
+
+.nn-axis-label {
+    fill: #53665a;
+    font: 13px system-ui, sans-serif
+}
+
+.nn-curve {
+    fill: none;
+    stroke: #2d7751;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.nn-point {
+    fill: #d47238;
+    stroke: #fff;
+    stroke-width: 2
+}
+
+.nn-trail {
+    fill: none;
+    stroke: #d47238;
+    stroke-width: 2;
+    stroke-dasharray: 5 4
+}
+
+#article .nn-questions details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    background: #fbfcfa
+}
+
+#article .nn-questions summary {
+    color: #20392b;
+    font-weight: 650;
+    cursor: pointer
+}
+
+#article .nn-questions details p {
+    margin: 10px 0 2px
+}
+
+#article .nn-references {
+    padding-left: 23px
+}
+
+#article .nn-references li {
+    margin: 0 0 13px;
+    overflow-wrap: anywhere
+}
+
+#article .nn-references a {
+    color: #1e6945;
+    text-decoration: underline;
+    text-underline-offset: 2px
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important
+    }
 }
 
 [hidden] {
@@ -1010,6 +1337,25 @@ dialog::backdrop {
 
     .reader-shell {
         padding: 20px
+    }
+
+    #article .nn-callout,
+    #article .nn-demo {
+        padding: 16px
+    }
+
+    #article .nn-comparison,
+    .nn-control-grid {
+        grid-template-columns: 1fr
+    }
+
+    .nn-bias-control {
+        grid-column: auto
+    }
+
+    #article .nn-equation {
+        font-size: 16px;
+        padding-inline: 12px
     }
 
     .reader-top .outline {
